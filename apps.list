@@ -1,104 +1,119 @@
-# Omarchy-macOS icon mappings
+# Omarchy-macOS icon mappings (from ~/Documents/iconList.md)
 # Format: icon_name|source
-# - icon_name: exact Icon= value from the app's .desktop file (becomes <icon_name>.png)
-# - source: a macosicons.com icon ID / page URL (exact icon), or a search query as fallback
-# Lines starting with # are ignored.
 
-# --- Exact icons (by macosicons.com icon id) ---
+# --- Browsers ---
 chromium|JqPgKTVmLW
-google-chrome|aktylJTLQl
-google-chrome-stable|aktylJTLQl
-org.google.Chrome|aktylJTLQl
-vscode|pjdgchxEze
-code-oss|pjdgchxEze
-visual-studio-code|pjdgchxEze
-com.visualstudio.code|pjdgchxEze
-com.mitchellh.ghostty|ez68LkpcUr
-obsidian|gFaGgm9IoE
-md.obsidian.Obsidian|gFaGgm9IoE
-postman|fHTWpgzw6g
-com.getpostman.Postman|fHTWpgzw6g
-# LocalSend: primary choice (uu76GOdJBX was the alt you listed)
-localsend|AmbQDqthX0
-org.localsend.localsend_app|AmbQDqthX0
-mpv|mDVfieqiC7
-io.mpv.Mpv|mDVfieqiC7
-nvim|Mz1X2114rz
-io.neovim.nvim|Mz1X2114rz
-nvim-qt|Mz1X2114rz
-btop|Xa5vzdv8ii
-foot|f0y75RJ5ju
-omarchy-terminal|f0y75RJ5ju
-omarchy-browser|yvHLaiiVhy
-brave-browser|m5biurTS1F
-brave|m5biurTS1F
-com.brave.Browser|m5biurTS1F
+google-chrome|91lMC2gipc
+google-chrome-stable|91lMC2gipc
+org.google.Chrome|91lMC2gipc
+brave|https://macosicons.com/icon/brave-py77KnBrD5
+brave-browser|https://macosicons.com/icon/brave-py77KnBrD5
+com.brave.Browser|https://macosicons.com/icon/brave-py77KnBrD5
 zen-browser|0rjGlRRx9m
 app.zen_browser.zen|0rjGlRRx9m
 io.github.zen_browser.zen|0rjGlRRx9m
-moonlight|Dt5R6TC6bm
-com.moonlight_stream.Moonlight|Dt5R6TC6bm
-com.github.PintaProject.Pinta|BWi8EUbaHG
-pinta|BWi8EUbaHG
-org.gnome.Papers|cGo21Sc2qN
-org.gnome.Evince|cGo21Sc2qN
-evince|cGo21Sc2qN
-org.gnome.DiskUtility|EGKHBvsPMt
-gnome-disk-utility|EGKHBvsPMt
-libreoffice-writer|AeWn0AKFP8
-# Generic LibreOffice icon (mapped to common desktop icon names)
-libreoffice-startcenter|emFRAOnhkI
-libreoffice-base|emFRAOnhkI
-libreoffice-draw|emFRAOnhkI
-libreoffice-math|emFRAOnhkI
-libreoffice-calc|oe6uRQjOOM
-libreoffice-impress|07OoIw3eMQ
-whatsapp|YuRCTFlpyJ
-com.github.eneshecan.WhatsAppForLinux|YuRCTFlpyJ
-whatsapp-desktop|YuRCTFlpyJ
-youtube-music|k9c1CvHzGC
-appimagekit-youtube-music|k9c1CvHzGC
-YoutubeMusic|k9c1CvHzGC
-google-photos|v8EXzmWtVd
-googlephotos|v8EXzmWtVd
+tor-browser|BOqFguyYQV
+torbrowser|BOqFguyYQV
+org.torproject.torbrowser-launcher|BOqFguyYQV
+duckduckgo|m5AD9LbGJJ
+librewolf|hvuZBgqoxG
+io.gitlab.librewolf-community|hvuZBgqoxG
+
+# --- Media ---
+youtube|VnDNflASuV
+YouTube|VnDNflASuV
+com.google.YouTube|VnDNflASuV
+youtube-music|G3bYa1iLlg
+YoutubeMusic|G3bYa1iLlg
+appimagekit-youtube-music|G3bYa1iLlg
+netflix|PrkjqmVuHt
+spotify|KqWJyVq6fL
+com.spotify.Client|KqWJyVq6fL
+
+# --- Development ---
+zed|Ibn1zf6SI3
+dev.zed.Zed|Ibn1zf6SI3
+vscode|x9eTBWuMlH
+code-oss|x9eTBWuMlH
+visual-studio-code|x9eTBWuMlH
+com.visualstudio.code|x9eTBWuMlH
 herdr-app|lIUEOT6Rlf
 herdr|lIUEOT6Rlf
+postman|oN1ibCQFxX
+com.getpostman.Postman|oN1ibCQFxX
+mongodb-compass|Yk53rv5PCv
+MongoDB.Compass|Yk53rv5PCv
+com.mongodb.Compass|Yk53rv5PCv
+pgadmin|0qDaLGbmop
+pgadmin4|0qDaLGbmop
+pgAdmin4|0qDaLGbmop
+org.pgadmin.pgadmin4|0qDaLGbmop
+filezilla|CAM7TYa11p
+FileZilla|CAM7TYa11p
+org.filezilla.FileZilla|CAM7TYa11p
+docker|50NmLLrKf6
+docker-desktop|50NmLLrKf6
+mysql-workbench|Ufbl1Ad6gF
+mysql-workbench-community|Ufbl1Ad6gF
+MySQLWorkbench|Ufbl1Ad6gF
+antigravity|https://s3-new.macosicons.com/macosicons/parse/Antigravity__White__ime5RMVMTp_lowResPng-5d7d3260a3.png
+chatgpt|Kk6Z3WXfct
+claude|AyRcZEW17t
 
-# File managers (macOS Finder-style icon)
-# Omarchy Files (Folio)
-folio|eL58Es9Fdd
-# Dolphin
-dolphin|eL58Es9Fdd
-org.kde.dolphin|eL58Es9Fdd
-# Nautilus / GNOME Files
-nautilus|eL58Es9Fdd
-org.gnome.Nautilus|eL58Es9Fdd
-org.gnome.Files|eL58Es9Fdd
-# Thunar
-thunar|eL58Es9Fdd
-Thunar|eL58Es9Fdd
-org.xfce.thunar|eL58Es9Fdd
-org.xfce.FileManager|eL58Es9Fdd
-# Midnight Commander
-mc|eL58Es9Fdd
-# Krusader
-krusader|eL58Es9Fdd
-org.kde.krusader|eL58Es9Fdd
-# PCManFM
-pcmanfm|eL58Es9Fdd
-pcmanfm-qt|eL58Es9Fdd
-# Nemo
-nemo|eL58Es9Fdd
-# Ranger
-ranger|eL58Es9Fdd
-# Yazi
-yazi|eL58Es9Fdd
-# lf
-lf|eL58Es9Fdd
-# nnn
-nnn|eL58Es9Fdd
+# --- Files (macOS Finder icon covers all file managers) ---
+folio|In2M8f6dKp
+dolphin|In2M8f6dKp
+org.kde.dolphin|In2M8f6dKp
+nautilus|In2M8f6dKp
+org.gnome.Nautilus|In2M8f6dKp
+org.gnome.Files|In2M8f6dKp
+thunar|In2M8f6dKp
+Thunar|In2M8f6dKp
+org.xfce.thunar|In2M8f6dKp
+org.xfce.FileManager|In2M8f6dKp
+mc|In2M8f6dKp
+krusader|In2M8f6dKp
+org.kde.krusader|In2M8f6dKp
+pcmanfm|In2M8f6dKp
+pcmanfm-qt|In2M8f6dKp
+nemo|In2M8f6dKp
+ranger|In2M8f6dKp
+yazi|In2M8f6dKp
+lf|In2M8f6dKp
+nnn|In2M8f6dKp
 
-# Bitwarden
-bitwarden|mY3jnG41sr
-bitwarden-desktop|mY3jnG41sr
-com.bitwarden.desktop|mY3jnG41sr
+# --- Connect ---
+whatsapp|TeRWc3mpuF
+whatsapp-desktop|TeRWc3mpuF
+com.github.eneshecan.WhatsAppForLinux|TeRWc3mpuF
+localsend|uu76GOdJBX
+org.localsend.localsend_app|uu76GOdJBX
+kdeconnect|II0NnfSSP9
+org.kde.kdeconnect|II0NnfSSP9
+gmail|AjGvw6Xgbl
+
+# --- Terminal ---
+com.mitchellh.ghostty|ez68LkpcUr
+foot|lorEfMIn5k
+omarchy-terminal|lorEfMIn5k
+
+# --- Other ---
+notes|afOy9Hp4JZ
+Notes|afOy9Hp4JZ
+gnome-notes|afOy9Hp4JZ
+org.gnome.Notes|afOy9Hp4JZ
+org.gnome.bijiben|afOy9Hp4JZ
+bijiben|afOy9Hp4JZ
+libreoffice|2TqckHdY10
+libreoffice-startcenter|2TqckHdY10
+libreoffice-writer|DilCTmKfnI
+libreoffice-math|EGnd6wULam
+libreoffice-draw|JeCho805f5
+libreoffice-calc|wNytxpBOsh
+libreoffice-base|37ZUivbcoE
+libreoffice-impress|wy487Z2p5s
+btop|https://s3-new.macosicons.com/macosicons/parse/Activity_Monitor__White_border_for_Dark_theme__iEwoMW1rxH_lowResPng-f59d751318.png
+htop|https://s3-new.macosicons.com/macosicons/parse/Activity_Monitor__White_border_for_Dark_theme__iEwoMW1rxH_lowResPng-f59d751318.png
+gnome-system-monitor|https://s3-new.macosicons.com/macosicons/parse/Activity_Monitor__White_border_for_Dark_theme__iEwoMW1rxH_lowResPng-f59d751318.png
+org.gnome.SystemMonitor|https://s3-new.macosicons.com/macosicons/parse/Activity_Monitor__White_border_for_Dark_theme__iEwoMW1rxH_lowResPng-f59d751318.png
+utilities-system-monitor|https://s3-new.macosicons.com/macosicons/parse/Activity_Monitor__White_border_for_Dark_theme__iEwoMW1rxH_lowResPng-f59d751318.png

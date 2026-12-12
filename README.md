@@ -42,7 +42,7 @@ the theme. Only vector `.svg.tpl` drawings can do that.
 ```
 
 This downloads the icons listed in `apps.list` and writes the set to
-`~/.config/omarchy/icons/macos/` (79 icons, ~4 MB), plus `preview.png`.
+`~/.config/omarchy/icons/macos/` (102 icons), plus `preview.png`.
 
 Then activate it:
 
@@ -111,6 +111,35 @@ omarchy icons remove macos
 leading `omarchy-` and a trailing `-icons`, so `omarchy-macos-icons` becomes
 `macos`.
 
+## Troubleshooting: icons don't change
+
+Omarchy draws the set into `~/.local/state/omarchy/current/icons/` and links it
+into `~/.local/share/icons/hicolor/`. The files on disk can be correct while a
+running app still shows the old artwork, because icon lookups are cached.
+
+```bash
+omarchy icons set macos        # re-draw and bump icons.revision
+omarchy restart shell          # clear the shell's in-process icon cache
+```
+
+If you came from the old GTK-theme version of this repo, the system icon theme
+may still be `Omarchy-macOS`, which serves stale PNGs to GTK apps. Omarchy's
+default is `Adwaita`, and its icon set is resolved through `hicolor` anyway, so
+reset it and move the old theme out of the search path:
+
+```bash
+gsettings set org.gnome.desktop.interface icon-theme Adwaita
+mv ~/.local/share/icons/Omarchy-macOS ~/.local/share/icons-Omarchy-macOS.backup
+gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor
+omarchy restart shell
+```
+
+Also remember: a set only has icons for the apps that are installed. If an app
+(e.g. FileZilla, MongoDB Compass, pgAdmin, MySQL Workbench) isn't installed, its
+icon won't appear anywhere. If an app is installed but still uses its own icon,
+the `Icon=` value in its `.desktop` file is not one of the names mapped in
+`apps.list` — add that exact name and rebuild.
+
 ## Editing the mappings
 
 `apps.list` maps an app's `Icon=` value to a macosicons.com icon id, page URL,
@@ -123,4 +152,14 @@ firefox|https://macosicons.com/#/icon/abc123
 some-app|Some App Name        # needs API_KEY
 ```
 
-Then rebuild (`FORCE=1` if the source changed) and re-activate.
+Changing the source for a name automatically invalidates that icon's cached
+raster and re-downloads it, so a normal rebuild is enough:
+
+```bash
+./scripts/build-macos-icon-pack.sh
+omarchy icons set macos
+```
+
+`FORCE=1` is only needed to re-download artwork whose mapping did **not** change.
+Then re-activate with `omarchy icons set macos`. If an app still shows the old
+art, restart the shell (`omarchy restart shell`) to clear its in-memory cache.

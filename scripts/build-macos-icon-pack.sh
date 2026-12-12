@@ -208,20 +208,28 @@ while IFS='|' read -r icon_name query || [[ -n "${icon_name:-}" ]]; do
   recorded=$(get_recorded_source "$icon_name")
   recorded_size=$(get_recorded_size "$icon_name")
 
-  if [[ -s "$out_svg" && "$recorded" == "$query" &&
-    "$recorded_size" == "$ICON_SIZE" && "${FORCE:-0}" != "1" ]]; then
+  # The raster cache is keyed by icon name, so an edited mapping (a new icon id
+  # for the same name) must invalidate it. Without this, the old artwork is
+  # reused and the rebuilt SVG looks unchanged even though apps.list moved on.
+  mapping_changed=0
+  if [[ "$recorded" != "$query" || "$recorded_size" != "$ICON_SIZE" ]]; then
+    mapping_changed=1
+  fi
+
+  if [[ -s "$out_svg" && "$mapping_changed" == "0" && "${FORCE:-0}" != "1" ]]; then
     echo "Skipping '${icon_name}.svg' (already built from $query)."
     continue
   fi
 
-  # Reuse a raster we already have before going to the network.
-  if [[ ! -s "$out_png" ]]; then
+  # Reuse a legacy raster only while the mapping still points at the same
+  # icon; after a mapping change it is older artwork and must be re-downloaded.
+  if [[ ! -s "$out_png" && "$mapping_changed" == "0" ]]; then
     if [[ -s "$LEGACY_PNG_DIR/${icon_name}.png" ]]; then
       cp -f "$LEGACY_PNG_DIR/${icon_name}.png" "$out_png"
     fi
   fi
 
-  if [[ ! -s "$out_png" || "${FORCE:-0}" == "1" ]]; then
+  if [[ ! -s "$out_png" || "$mapping_changed" == "1" || "${FORCE:-0}" == "1" ]]; then
     echo "Fetching '$query' -> ${icon_name}.svg..."
 
     png_url="" icns_url=""
